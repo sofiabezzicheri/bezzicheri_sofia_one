@@ -2,7 +2,7 @@
 
 :root {
     --giallo: #fbcf08;
-    --viola: #870af5;
+    --viola: #7d00e8;
     --nero: #000000;
     --bianco: #ffffff;
 
@@ -224,7 +224,7 @@ strong {
 }
 
 .menu-chi-sono { color: var(--giallo); background-color: var(--nero); }
-.menu-top3     { color: var(--bianco); background: var(--nero) url("../immagini/ottimizzate/t.landolfi_web_1.jpg") center 75% / cover; }
+.menu-top3     { color: var(--bianco); background-color: var(--nero); background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("../immagini/ottimizzate/t.landolfi_web_1.jpg"); background-position: center 75%; background-size: cover; }
 .menu-altri    { color: var(--giallo); background-color: var(--viola); }
 .menu-contatti { color: var(--viola);  background-color: var(--giallo); }
 
