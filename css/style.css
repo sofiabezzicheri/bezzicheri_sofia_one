@@ -1,0 +1,755 @@
+
+
+:root {
+    --giallo: #fbcf08;
+    --viola: #870af5;
+    --nero: #000000;
+    --bianco: #ffffff;
+
+    --font: "Zalando Sans Expanded", sans-serif;
+    --font-logo: "Architects Daughter", cursive;
+
+    --altezza-header: 72px;
+    --margine: 24px;
+}
+
+@media (min-width: 992px) {
+    :root {
+        --altezza-header: 100px;
+        --margine: clamp(60px, 8.47vw, 122px);
+    }
+}
+
+/*  Base  */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--altezza-header);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 200;
+    line-height: 1.5;
+    color: var(--nero);
+    background-color: var(--bianco);
+}
+
+/* quando il menu è aperto la pagina sotto non scorre */
+body.menu-aperto {
+    overflow: hidden;
+}
+
+img,
+video {
+    display: block;
+    width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+strong {
+    font-weight: 500;
+}
+
+:focus-visible {
+    outline: 3px solid var(--viola);
+    outline-offset: 3px;
+}
+
+.sfondo-nero :focus-visible {
+    outline-color: var(--bianco);
+}
+
+
+.contenuto {
+    max-width: 1440px;
+    padding-left: var(--margine);
+    padding-right: var(--margine);
+}
+
+.sfondo-giallo { background-color: var(--giallo); }
+.sfondo-nero   { background-color: var(--nero); color: var(--bianco); }
+.testo-viola   { color: var(--viola); }
+
+/*  Pulsanti  */
+
+.pulsante {
+    display: inline-block;
+    padding: 16px 28px;
+    border: 0;
+    border-radius: 12px;
+    font-family: var(--font);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--nero);
+    background-color: var(--giallo);
+    cursor: pointer; /* il cursore diventa una mano */
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.pulsante:hover {
+    color: var(--bianco);
+    background-color: var(--viola);
+}
+
+.pulsante-hero {
+    padding: 16px 20px;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--viola);
+}
+
+/*  Header  */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: var(--altezza-header);
+    background-color: var(--giallo);
+}
+
+.header-interno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.logo {
+    font-family: var(--font-logo);
+    font-size: 46px;
+    line-height: 1;
+    color: var(--viola);
+}
+
+/* con il menu aperto tutta la banda gialla è cliccabile */
+.menu-aperto .header {
+    cursor: pointer;
+}
+
+.panino {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.panino span {
+    position: absolute;
+    left: 8px;
+    top: 23px;
+    width: 32px;
+    height: 2px;
+    background-color: var(--viola);
+    transition: transform 0.3s, opacity 0.2s;
+}
+
+.panino span:nth-child(1) { transform: translateY(-6px); }
+.panino span:nth-child(3) { transform: translateY(6px); }
+
+
+.menu-aperto .panino span:nth-child(1) { transform: rotate(45deg); }
+.menu-aperto .panino span:nth-child(2) { opacity: 0; }
+.menu-aperto .panino span:nth-child(3) { transform: rotate(-45deg); }
+
+/*  Menu a colonne  */
+
+.menu {
+    position: fixed;
+    top: var(--altezza-header);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-24px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.menu-aperto .menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+}
+
+.menu a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    min-height: 0;
+    padding: 12px 24px;
+    overflow: hidden;
+}
+
+.menu a:focus-visible {
+    outline-offset: -6px;
+    outline-color: currentColor;
+}
+
+.menu-numero {
+    font-size: 28px;
+    font-weight: 200;
+    line-height: 1.2;
+}
+
+.menu-voce {
+    font-size: clamp(26px, 9vw, 60px);
+    font-weight: 800;
+    line-height: 1.1;
+    transition: transform 0.3s;
+}
+
+.menu a:hover .menu-voce {
+    transform: translateX(12px);
+}
+
+.menu-chi-sono { color: var(--giallo); background-color: var(--nero); }
+.menu-top3     { color: var(--bianco); background: var(--nero) url("../immagini/ottimizzate/t.landolfi_web_1.jpg") center 75% / cover; }
+.menu-altri    { color: var(--giallo); background-color: var(--viola); }
+.menu-contatti { color: var(--viola);  background-color: var(--giallo); }
+
+/*  Hero  */
+
+.hero {
+    padding: 72px 0;
+}
+
+.hero-intro {
+    margin-bottom: 24px;
+    font-size: clamp(17px, 2.08vw, 30px);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.hero h1 {
+    margin-bottom: 28px;
+    font-size: clamp(33px, 4.17vw, 60px);
+    font-weight: 900;
+    line-height: 1.21;
+}
+
+/*  Chi sono  */
+
+.chi-sono-foto img {
+    height: 100%;
+    aspect-ratio: 390 / 271;
+    object-fit: cover;
+}
+
+.chi-sono-testo {
+    padding: 48px var(--margine);
+}
+
+
+.link-testo {
+    cursor: pointer;
+    transition: color 0.25s;
+}
+
+.link-testo:hover {
+    color: var(--viola);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/*  Mappa  */
+
+.mappa img {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/*  Fasce gialle  */
+
+.fascia {
+    padding: 64px 0;
+}
+
+.fascia-presentazione p {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.fascia-titolo h2 {
+    font-size: clamp(32px, 4.5vw, 65px);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+
+
+.top3 {
+    padding: 64px 0;
+}
+
+.top3-sopratitolo {
+    margin-bottom: 16px;
+    font-size: clamp(17px, 2.78vw, 40px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.top3 h2 {
+    margin-bottom: 48px;
+    font-size: clamp(38px, 6.94vw, 100px);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.top3-voce {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.top3-voce + .top3-voce {
+    margin-top: 48px;
+}
+
+.top3-foto {
+    border-radius: 50%;
+    aspect-ratio: 1;
+}
+
+.top3-numero {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--viola);
+}
+
+.top3-testo {
+    grid-column: 1 / -1;
+}
+
+.top3-testo p {
+    max-width: 420px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.38;
+}
+
+/* ---------- Ritagli: stessa inquadratura impostata in Figma ---------- */
+
+.ritaglio {
+    position: relative;
+    overflow: hidden;
+}
+
+.ritaglio img,
+.ritaglio video {
+    position: absolute;
+    max-width: none;
+}
+
+.ritaglio-top-fuoco img       { width: 112.2%; height: 157%;   left: -6.1%;  top: -52.1%; }
+.ritaglio-top-radici img      { width: 100%;   height: 150%;   left: 0;      top: -25%; }
+.ritaglio-top-artificio img   { width: 221.6%; height: 277%;   left: -60.8%; top: -55.2%; }
+.ritaglio-radici-vasi img     { width: 143%;   height: 100%;   left: -21.5%; top: 0; object-fit: cover; }
+.ritaglio-artificio-1 img     { width: 160%;   height: 142.7%; left: -30.7%; top: -41%; }
+.ritaglio-artificio-2 img     { width: 122%;   height: 108.8%; left: -12.4%; top: -1.9%; }
+.ritaglio-artificio-video video { width: 113.6%; height: 207%; left: -7.5%;  top: -31.3%; }
+
+/*  progetti  */
+
+.progetto {
+    padding: 64px 0;
+}
+
+.progetto-titolo {
+    margin-bottom: 28px;
+}
+
+.progetto-numero {
+    margin-bottom: 8px;
+    font-size: 44px;
+    font-weight: 200;
+    line-height: 1.1;
+}
+
+.progetto h2 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--viola);
+}
+
+.galleria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-width: 952px;
+}
+
+.galleria > * {
+    width: 100%;
+    aspect-ratio: 466 / 653;
+    object-fit: cover;
+}
+
+.galleria > .largo {
+    grid-column: 1 / -1;
+    aspect-ratio: 952 / 653;
+}
+
+.progetto-testo {
+    padding: 64px 0;
+}
+
+.progetto-testo h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.progetto-testo p {
+    max-width: 600px;
+    margin-bottom: 22px;
+}
+
+/*  Altri progetti */
+
+.altri {
+    padding: 64px 0;
+}
+
+.altri .row {
+    --bs-gutter-x: 20px;
+    --bs-gutter-y: 56px;
+}
+
+.scheda {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.scheda img {
+    aspect-ratio: 440 / 678;
+    margin-bottom: 28px;
+    object-fit: cover;
+}
+
+.scheda img.intera {
+    object-fit: contain;
+}
+
+.scheda h3 {
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.scheda p {
+    max-width: 345px;
+    margin-bottom: 20px;
+}
+
+.scheda .pulsante {
+    margin-top: auto;
+}
+
+/*  Contatti  */
+
+.contatti {
+    padding: 64px 0;
+    text-align: center;
+}
+
+.contatti h2 {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: clamp(22px, 2.5vw, 36px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.contatti-ps {
+    max-width: 900px;
+    margin: 8px auto 32px;
+    font-family: var(--font-logo);
+    font-size: clamp(22px, 2.5vw, 36px);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.contatti-recapiti {
+    font-size: clamp(15px, 1.4vw, 20px);
+}
+
+.contatti-recapiti a {
+    font-weight: 500;
+}
+
+/*  Footer  */
+
+.footer {
+    padding: 56px 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+}
+
+.footer .row {
+    --bs-gutter-y: 36px;
+}
+
+.footer ul {
+    padding: 0;
+    list-style: none;
+}
+
+.footer li + li {
+    margin-top: 11px;
+}
+
+.footer h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.footer .logo {
+    display: inline-block;
+    font-size: 64px;
+}
+
+.footer a:hover,
+.contatti-recapiti a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer .torna-su {
+    font-weight: 600;
+}
+
+
+
+@media (min-width: 992px) {
+    body {
+        font-size: 18px;
+        line-height: 1.25;
+    }
+
+    .header-interno {
+        padding: 0 71px 0 40px;
+    }
+
+    .logo {
+        font-size: 64px;
+    }
+
+    /* menu: quattro colonne con i titoli in verticale */
+    .menu {
+        flex-direction: row;
+    }
+
+    .menu a {
+        justify-content: flex-start;
+        gap: 32px;
+        padding: 32px 40px;
+    }
+
+    .menu-numero {
+        font-size: 48px;
+    }
+
+    .menu-voce {
+        align-self: flex-start;
+        writing-mode: vertical-rl;
+        font-size: clamp(34px, min(4.17vw, 8vh), 60px);
+        white-space: nowrap;
+    }
+
+    .menu a:hover .menu-voce {
+        transform: translateY(16px);
+    }
+
+    .hero {
+        display: flex;
+        align-items: center;
+        min-height: min(841px, calc(100vh - var(--altezza-header)));
+        padding: 80px 0;
+    }
+
+    .hero-intro {
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+
+    .hero h1 {
+        margin-bottom: 72px;
+    }
+
+    .pulsante-hero {
+        font-size: 24px;
+    }
+
+    .chi-sono-foto {
+        order: 2;
+    }
+
+    .chi-sono-foto img {
+        min-height: 500px;
+        aspect-ratio: auto;
+    }
+
+    .chi-sono-testo {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        max-width: 720px;
+        margin-left: auto;
+        padding-right: 80px;
+    }
+
+    .chi-sono-testo p {
+        max-width: 440px;
+    }
+
+    .fascia {
+        padding: 110px 0;
+    }
+
+    .top3 {
+        padding: 97px 0 142px;
+    }
+
+    .top3 h2 {
+        margin-bottom: 110px;
+        line-height: 0.9;
+    }
+
+    .top3-voce {
+        grid-template-columns: 341px 223px 1fr;
+        gap: 24px;
+    }
+
+    .top3-voce + .top3-voce {
+        margin-top: 72px;
+    }
+
+    .top3-numero {
+        font-size: 83px;
+    }
+
+    .top3-testo {
+        grid-column: auto;
+    }
+
+    .top3-testo p {
+        margin-bottom: 40px;
+        font-size: clamp(22px, 2.08vw, 30px);
+        line-height: 1.1;
+    }
+
+    .progetto {
+        padding: 120px 0;
+    }
+
+    .progetto-titolo {
+        order: 2;
+        margin-bottom: 0;
+    }
+
+    .progetto-numero {
+        margin-bottom: 40px;
+        font-size: clamp(56px, 5.76vw, 83px);
+        line-height: 1;
+        text-align: right;
+    }
+
+    /* titolo del progetto in verticale */
+    .progetto h2 {
+        margin-left: auto;
+        writing-mode: vertical-rl;
+        font-size: clamp(60px, 6.67vw, 96px);
+        line-height: 0.84;
+    }
+
+    .galleria {
+        gap: 20px;
+    }
+
+    .progetto-testo {
+        padding: 80px 0;
+    }
+
+    .altri {
+        padding: 120px 0;
+    }
+
+    .altri .contenuto {
+        --margine: 40px;
+    }
+
+    .scheda img {
+        margin-bottom: 73px;
+    }
+
+    .contatti {
+        padding: 104px 0;
+    }
+
+    .contatti-ps {
+        margin-bottom: 40px;
+    }
+
+    .footer {
+        padding: 80px 0 42px;
+        font-size: clamp(14px, 1.5vw, 18px);
+    }
+
+    .footer h3 {
+        margin: 20px 0 44px;
+    }
+
+    .footer .row {
+        --bs-gutter-y: 0;
+    }
+
+    .footer-note {
+        margin-top: 55px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
